@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="kk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Әмір Темір, Әбілқайыр, Ноғай, Сібір хандығы</title>
+    <meta name="description" content="Орта ғасырлардағы мемлекеттер туралы қысқаша энциклопедиялық сайт: Әмір Темір, Әбілқайыр хандығы, Ноғай Ордасы, Сібір хандығы, мәдениет пен жыраулар.">
+    <!-- Bootstrap CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: кирилл қолдауы бар -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+          --radius: 12px;
+          --shadow: 0 8px 24px rgba(0,0,0,.06);
+        }
+
+        /* ===== ТЕМАЛАР ===== */
+        .theme-latte{
+          --bg:#f9f7f3; --surface:#fff; --muted:#efe9df;
+          --primary:#9a6a3a; --primary-weak:#d9b99b;
+          --text:#1f2937; --text-muted:#6b7280; --border:#e7e2d9;
+          --hero-grad:linear-gradient(180deg,#fff,#f4eee5); --chip:#fff7ed;
+        }
+        .theme-sky{
+          --bg:#f6faff; --surface:#fff; --muted:#eaf2ff;
+          --primary:#2a6af0; --primary-weak:#bbd3ff;
+          --text:#0f172a; --text-muted:#64748b; --border:#e4ecff;
+          --hero-grad:linear-gradient(180deg,#fff,#eef4ff); --chip:#eef6ff;
+        }
+        .theme-forest{
+          --bg:#f6fbf7; --surface:#fff; --muted:#e4f3e6;
+          --primary:#2f8f46; --primary-weak:#bfe6c8;
+          --text:#102213; --text-muted:#587060; --border:#d8eadc;
+          --hero-grad:linear-gradient(180deg,#fff,#eef8f0); --chip:#edf7ef;
+        }
+        .theme-rose{
+          --bg:#fff7fb; --surface:#fff; --muted:#fde7f1;
+          --primary:#e83e8c; --primary-weak:#ffc3dd;
+          --text:#31121f; --text-muted:#805066; --border:#ffd9ea;
+          --hero-grad:linear-gradient(180deg,#fff,#ffeff7); --chip:#fff1f7;
+        }
+        .theme-amber{
+          --bg:#fffaf3; --surface:#fff; --muted:#fff0d9;
+          --primary:#ea9a00; --primary-weak:#ffe0a6;
+          --text:#2a1e0b; --text-muted:#7a6341; --border:#ffe6bf;
+          --hero-grad:linear-gradient(180deg,#fff,#fff4e0); --chip:#fff7e8;
+        }
+        .theme-lilac{
+          --bg:#f8f6ff; --surface:#fff; --muted:#ece8ff;
+          --primary:#6b5bfd; --primary-weak:#cdc7ff;
+          --text:#16133a; --text-muted:#6b6a8a; --border:#e6e3ff;
+          --hero-grad:linear-gradient(180deg,#fff,#f1efff); --chip:#f3f1ff;
+        }
+        .theme-graphite{ /* ашық-қараish (көзді шаршатпайтын) */
+          --bg:#f4f5f7; --surface:#ffffff; --muted:#ebedf1;
+          --primary:#374151; --primary-weak:#c7cdd6;
+          --text:#0b0f14; --text-muted:#5b6470; --border:#e2e5ea;
+          --hero-grad:linear-gradient(180deg,#fff,#f2f4f7); --chip:#eef0f4;
+        }
+
+        /* ===== Жалпы ===== */
+        body{ background:var(--bg); color:var(--text); }
+        .navbar{ background:var(--surface)!important; border-bottom:1px solid var(--border); }
+        .navbar-brand{ font-weight:700; color:var(--text); }
+        .nav-link{ color:var(--text-muted); }
+        .nav-link:hover{ color:var(--text); }
+
+        .hero{ background:var(--hero-grad); border-bottom:1px solid var(--border); }
+        .section-title{ font-weight:700; margin-bottom:.75rem; color:var(--text); }
+        .tag{ display:inline-block; font-size:.8rem; padding:.25rem .6rem; border:1px solid var(--border);
+              border-radius:999px; margin-right:.4rem; background:var(--chip); }
+
+        .card{ border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+        .card-title{ color:var(--text); }
+
+        .btn-primary{ background:var(--primary); border-color:var(--primary); }
+        .btn-outline-primary{ border-color:var(--primary); color:var(--primary); }
+        .btn-outline-primary:hover{ background:var(--primary); color:#fff; }
+
+        .form-control{ border:1px solid var(--border); }
+        .form-control:focus{ border-color:var(--primary); box-shadow:0 0 0 .2rem rgba(42,106,240,.15); }
+
+        .author-card{ background:var(--muted); border:1px solid var(--border); }
+        .author-pic{ width:140px; height:140px; object-fit:cover; border-radius:16px; border:4px solid #fff; box-shadow:var(--shadow); }
+
+        footer{ background:var(--surface); border-top:1px solid var(--border); }
+        .footer-note{ font-size:.9rem; color:var(--text-muted); }
+
+        /* Палитра батырмалары */
+        .theme-dot{
+          width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.12);
+          cursor:pointer; display:inline-block;
+        }
+        .theme-dot[aria-current="true"]{ outline:3px solid var(--primary-weak); }
+
+
+  :root{
+    --radius: 12px;
+    --shadow: 0 8px 24px rgba(0,0,0,.06);
+  }
+  body{ font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif; }
+  h1,h2,h3,h4,h5,h6{ font-family: "Merriweather", Georgia, "Times New Roman", serif; letter-spacing:.2px; }
+
+          /* ===== Жер түстері ===== */
+  .theme-umber{ /* жылы қоңыр */
+    --bg:#f7f3ef;         /* артқы фон */
+    --surface:#ffffff;    /* карточка/панель */
+    --muted:#efe6dc;      /* жұмсақ фон */
+    --primary:#8b5e34;    /* негізгі қоңыр (umber) */
+    --primary-weak:#d8c1a9;
+    --text:#1e2329;
+    --text-muted:#6b645c;
+    --border:#eadfce;
+    --hero-grad: linear-gradient(180deg,#fff,#f2e9df);
+    --chip:#fbf6ef;
+  }
+
+  .theme-earth{ /* зәйтүн-қоңыр (скринге ұқсас) */
+    --bg:#2f3a31;        /* қою зәйтүн */
+    --surface:#354336;   /* нав/карточка фоны */
+    --muted:#415241;
+    --primary:#a8c08b;   /* жалбыз-жасыл акцент */
+    --primary-weak:#d6e7c8;
+    --text:#e9efe6;
+    --text-muted:#b6c3b4;
+    --border:#4b5b4c;
+    --hero-grad: linear-gradient(180deg,#364236,#2f3a31);
+    --chip:#3b4a3c;
+  }
+
+  /* Негізгі UI жалпы стильдері (қысқаша) */
+  .navbar{ background:var(--surface)!important; border-bottom:1px solid var(--border); }
+  .navbar-brand{ font-weight:700; color:var(--text); }
+  .nav-link{ color:var(--text-muted); } .nav-link:hover{ color:var(--text); }
+  body{ background:var(--bg); color:var(--text); }
+  .hero{ background:var(--hero-grad); border-bottom:1px solid var(--border); }
+  .section-title{ color:var(--text); }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .card-title{ color:var(--text); }
+  .btn-primary{ background:var(--primary); border-color:var(--primary); }
+  .btn-outline-primary{ border-color:var(--primary); color:var(--primary); }
+  .btn-outline-primary:hover{ background:var(--primary); color:#fff; }
+  .form-control{ border:1px solid var(--border); background: #fff; }
+  .author-card{ background:var(--muted); border:1px solid var(--border); }
+  .footer-note{ color:var(--text-muted); }
+    </style>
+
+
+    </style>
+    <!-- Шрифттер -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root{ --radius:16px; --shadow:0 16px 40px rgba(0,0,0,.25); }
+
+        /* Қоңыр/жер палитрасы (welcome бетіне) */
+        .wl-theme{
+          --wl-bg:#2f3a31;        /* фон (зәйтүн-қоңыр) */
+          --wl-surface:#354336;   /* карточка */
+          --wl-accent:#a8c08b;    /* акцент жасыл */
+          --wl-text:#e9efe6;      /* мәтін */
+          --wl-muted:#b7c5b6;     /* көмескі мәтін */
+        }
+
+        /* FULLSCREEN Welcome */
+        #welcome{
+          position:fixed; inset:0; z-index:9999; display:none;
+          font-family:"Manrope",system-ui,sans-serif;
+        }
+        #welcome.active{ display:block; }
+        .wl-backdrop{
+          position:absolute; inset:0; background:radial-gradient(80% 80% at 50% 30%, #384638 0%, #2f3a31 60%, #253028 100%);
+          overflow:hidden;
+        }
+        /* жұмсақ бөлшектер */
+        .wl-bubble{
+          position:absolute; width:12px; height:12px; border-radius:50%;
+          background:rgba(168,192,139,.25); filter:blur(1px); animation:float 10s linear infinite;
+        }
+        @keyframes float{
+          from{ transform:translateY(0) scale(1); opacity:.85; }
+          to{ transform:translateY(-110vh) scale(1.4); opacity:0; }
+        }
+
+        .wl-card{
+          position:absolute; inset:0; display:grid; place-items:center; padding:24px;
+        }
+        .wl-inner{
+          max-width:720px; width:clamp(320px, 80vw, 720px);
+          background:var(--wl-surface); color:var(--wl-text);
+          border:1px solid #445745; border-radius:var(--radius); box-shadow:var(--shadow);
+          padding:32px 28px;
+        }
+        .wl-badge{
+          display:inline-block; padding:.35rem .7rem; border-radius:999px;
+          border:1px solid #556a57; background:#3b4a3c; color:var(--wl-text); font-size:.85rem;
+        }
+        .wl-title{
+          font-size:clamp(28px,5vw,42px); line-height:1.1; margin:.6rem 0 .3rem; font-weight:800;
+        }
+        .wl-sub{ color:var(--wl-muted); margin-bottom:1rem; }
+        .wl-list{ margin:0 0 1.2rem 1.2rem; color:var(--wl-text); }
+        .wl-btns{ display:flex; gap:.6rem; flex-wrap:wrap; }
+        .wl-btn{
+          border:0; padding:.8rem 1.1rem; border-radius:12px; cursor:pointer; font-weight:700;
+          transition:transform .08s ease;
+        }
+        .wl-btn:active{ transform:translateY(1px); }
+        .wl-primary{ background:var(--wl-accent); color:#24331f; }
+        .wl-ghost{ background:transparent; color:var(--wl-accent); border:1px solid #5b715b; }
+        .wl-foot{ margin-top:1rem; font-size:.85rem; color:var(--wl-muted); }
+    </style>
+
+
+
+</head>
+<body class="theme-green" >
+<!-- WELCOME (бір рет көрсетіледі) -->
+<div id="welcome" class="wl-theme">
+    <div class="wl-backdrop" id="wlBackdrop"></div>
+    <div class="wl-card">
+        <div class="wl-inner">
+            <span class="wl-badge"> · Айнұр апай тарихшылары </span>
+            <h1 class="wl-title">Сәлем,Сәлем! <br> <em>  GENIUS үздігі</em>  ✨</h1>
+            <p class="wl-sub">
+                Орта ғасыр хандығы туралы интерактивті сайтқа кірдің. Төмендегі батырманы басып,
+                негізгі бетке өт. Мәлеметтерді толық қарап шыға ғой 🥰
+            </p>
+
+            <ul class="wl-list">
+                <li>Тақырыптар: Әмір Темір, Әбілқайыр, Ноғай, Сібір хандығы</li>
+                <li>Бөлімдер: Мәдениет, еңбектер, жыраулар, эпостар</li>
+
+            </ul>
+
+            <div class="wl-btns">
+                <button id="wlStart" class="wl-btn wl-primary">Бастауы🡲</button>
+                <button id="wlSkipOnce" class="wl-btn wl-ghost" title="Бұл терезе енді шықпайды">негізгі бет</button>
+            </div>
+
+            <div class="wl-foot">Кездейсоқ кеңес: <kbd>Ctrl</kbd>+<kbd>F</kbd> → тез іздеу · Түсті ауыстыру палитрасы навбарда</div>
+        </div>
+    </div>
+</div>
+
+<!-- Навигация -->
+<nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom">
+    <div class="container">
+        <a class="navbar-brand" href="#top">Орта ғасыр хандығы</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="nav" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#states">Мемлекеттер</a></li>
+                <li class="nav-item"><a class="nav-link" href="#culture">Мәдениет</a></li>
+                <li class="nav-item"><a class="nav-link" href="#poets">Жыраулар</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">Дереккөз</a></li>
+                <li class="nav-item ms-2"><button onclick="openWelcome()" class="btn btn-sm btn-outline-primary">Сәлемдеме</button></li>
+
+
+
+                <li class="nav-item"><a class="nav-link" href="#from-ainur">Айнұр апайыңнан</a></li>
+                <div id="themePalette" class="d-flex align-items-center ms-3 gap-2 flex-wrap"></div>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Хиро -->
+<header class="hero" id="top">
+    <div class="container py-5">
+        <h1 class="display-6 fw-bold mb-2">Әмір Темір • Әбілқайыр • Ноғай • Сібір хандығы</h1>
+        <p class="lead mb-3">Орта ғасырлардағы мемлекеттер туралы қысқа энциклопедия</p>
+        <div class="row g-2 align-items-center">
+            <div class="col-md-8">
+                <input id="search" type="search" class="form-control form-control-lg" placeholder="Іздеу (мысалы: Самарқанд, Мұхаммед Шайбани, Ермак)...">
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small">Кілтсөз бойынша мемлекетті/оқиғаны лезде сүзгілейді</div>
+            </div>
+        </div>
+        <div class="mt-3">
+            <span class="tag">XIV–XVI ғғ.</span>
+            <span class="tag">Жорықтар</span>
+            <span class="tag">Астаналар</span>
+            <span class="tag">Эпос/Мәдениет</span>
+        </div>
+    </div>
+</header>
+
+<!-- Мемлекеттер -->
+<main class="container my-4" id="states">
+    <div class="d-flex align-items-center justify-content-between">
+        <h2 class="section-title">Мемлекеттер</h2>
+        <div class="text-muted small">Барлығы: 4</div>
+    </div>
+
+    <div class="row g-3" id="cards">
+        <!-- Әмір Темір -->
+
+        <div class="col-md-6 col-lg-4 item" data-keywords="Әмір Темір Темірлан Ақсақ Темір Самарқанд Шағатай Мауараннахр ислам моңғолдық тәртіп әділдік күш 1395 Алтын Орда 1405 Қытай жорық">
+            <div class="card h-100">
+                <div class="card-body">
+                        <img src="assets/әміртемір.jpeg" alt="Әмір Темір мемлекеті" class="card-img-top" loading="lazy">
+                            <!-- қалған мазмұн сол күйі -->
+
+                            <h3>Әмір Темір мемлекеті</h3>
+
+                    <h6 class="mt-3">Мемлекеттің құрылуы</h6>
+                    <p class="mb-2">
+                        XIV ғасырдың 40-жылдарының ортасында Шағатай ұлысы Батыс және Шығыс болып бөлінді.
+                        Батыс бөлігі – Мауараннахрда билік әмірлердің қолында болды. 1370 жылы олардың өзара қырқысы
+                        Әмір Темірдің жеңісімен аяқталды да, ол билікке келді.
+                    </p>
+
+                    <h6 class="mt-3">Тұлғалық дерек</h6>
+                    <p class="mb-2">
+                        Жарақаттың салдарынан «Ақсақ Темір» атанды, Еуропада Темірлан деп белгілі.
+                        Билеуші болған соң «әмір» атағын қабылдады; легитимділік үшін Шыңғыс ұрпақтарын хан тағына отырғызып,
+                        өзін «тақ иесінің өкілі» деп атады. Ұраны – «әділдік және күш» (мөрі мен сақинасына бедерленген).
+                    </p>
+
+                    <h6 class="mt-3">Саяси жүйе</h6>
+                    <ul>
+                        <li>Бұрынғы жүйені өзгертіп, билікті өз серіктері мен отбасы мүшелері иеленді; рулық-тайпалық ақсүйектер ығыстырылды.</li>
+                        <li>Арнайы мақсаттағы тұрақты әскер жасақталды.</li>
+                        <li>Ұстанымдары: әулеттік (туыстарының өміріне қол сұқпау), діни (исламға құрмет), әскери (моңғол тәртібі).</li>
+                    </ul>
+
+                    <h6 class="mt-3">Жорықтары мен нәтижесі</h6>
+                    <ul>
+                        <li>XIV ғ. 70-жылдарынан әскери қимылдар басталды; ауқымы Ертістен Делиге, Рязаньнан Жерорта теңізіне дейін жетті.</li>
+                        <li>Өз мемлекетіне тек Каспий бойын, Иран мен Ауғанстанды қосты; Моғолстан, Ақ Орда, Алтын Орда, Сирия, Үндістан бағытында жорықтар жасалды.</li>
+                        <li>Алтын Ордаға үш рет жорық жасады; 1395 жылғы соңғы жорықта Алтын Орда күйреді. Бұл орыс жерлерінің моңғолдардан азат болуына әсер етті.</li>
+                        <li>Моғолстан мен Ақ Орда әлсіреді; Османға соққы беріп, Баязид сұлтанды талқандады.</li>
+                    </ul>
+
+                    <h6 class="mt-3">Мұра және кейінгі жағдай</h6>
+                    <p class="mb-0">
+                        1405 жылы Қытайға жорыққа жиналғанда қайтыс болды. Одан кейін ұлдары мен немерелерінің
+                        өзара таласы күшейіп, мемлекеттер бытыраңқы күйге түсті. XVI ғасырдың басында әулет билігі құлап,
+                        Мауараннахрда Шайбани ұрпақтары үстемдік етті.
+                    </p>
+                    <details class="small">
+                        <summary>Толығырақ</summary>
+                        <ul class="mt-2">
+                            <li>Құрылуы: XIV ғ. 40-жж. Шағатай ұлысы Батыс/Шығыс болып бөлінді; 1370 ж. Мауараннахрда Әмір Темір билікке келді.</li>
+                            <li>Тұлғасы: жарақаттан «Ақсақ Темір» атанды, Еуропада Темірлан; «әмір» атағын алды; ұраны «әділдік және күш».</li>
+                            <li>Саяси жүйе: рулық ақсүйектерді шеттетті; билікке өз серіктері/отбасы келді; тұрақты әскер жасақталды.</li>
+                            <li>Ұстанымы: әулеттік (туыстарына қол сұқпау), діни (исламға құрмет), әскери (моңғол тәртібі).</li>
+                            <li>Жорықтары: XIV ғ. 70-жж. басталды; ауқымы Ертіс–Дели, Рязань–Жерорта; мемлекетіне Каспий бойы, Иран, Ауғанстан ғана қосылды.</li>
+                            <li>Нәтиже: 1395 ж. Алтын Орда күйреді; Моғолстан мен Ақ Орда әлсіреді; Османға соққы беріп, Баязидті талқандады.</li>
+                            <li>Соңы: 1405 ж. Қытайға жорық алдында қайтыс болды; кейін ішкі тартыстар күшейіп, әулет XVI ғ. басында құлады.</li>
+                        </ul>
+                    </details>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Әбілқайыр хандығы -->
+        <div class="col-md-6 col-lg-4 item" data-keywords="Әбілқайыр Көшпелі өзбектер Сығанақ 1457 ойраттар жеңіліс Керей Жәнібек Моғолстан Түркістан Ташкент Отырар Мұхаммед Шайбани құлау себептері соғыстар сойырғал">
+            <div class="card h-100">
+                <div class="card-body">
+                    <section id="abilkhair" class="my-4">
+                        <img src="./әбілхаыр хан.jpg" alt="Әбілқайыр хандығы" class="card-img-top" loading="lazy">
+                        <h3>Әбілқайыр хандығы (1428–1468)</h3>
+
+                        <h6 class="mt-3">Құрылуы және аумағы</h6>
+                        <p class="mb-2">
+                            XV ғасырдың 20-жылдарында Шығыс Дешті Қыпшақта Әбілқайыр хандығы құрылды.
+                            1428 жылы Әбілқайыр хан болып жарияланды. Тарихи әдебиетте «Көшпелі өзбектер мемлекеті» деп те аталады.
+                            Орталығы — Сығанақ. Аумағы батыста Жайықтан шығыста Балқашқа дейін, оңтүстікте Сырдарияның төменгі
+                            ағысынан солтүстікте Ертіске дейін созылды.
+                        </p>
+                        <p class="mb-2">
+                            Мемлекетті қыпшақ, қарлұқ және түркіленген моңғол тайпалары құрады. XIV ғасырдың соңы — XV ғасырдың
+                            бірінші жартысында бұл тайпалар ортақ «өзбектер» атауымен белгілі болды.
+                        </p>
+
+                        <h6 class="mt-3">Саяси тарихының негізгі кезеңдері</h6>
+                        <ul>
+                            <li>Әбілқайыр шамамен қырық жыл билік етті; ұлыс билеушілерінің артықшылығын шектеді, сойырғал үлестер таратты.</li>
+                            <li>Сыр бойы мен Мауараннахрға бағытталған жорықтар жүргізді; біраз қалаларды уақытша бағындырды.</li>
+                            <li>1457 ж. Сығанақ маңында ойраттардан ауыр жеңіліс тапты — бұл ішкі шиеленістерді күшейтті.</li>
+                            <li>XV ғ. 50-жылдарының соңында Керей мен Жәнібек бастаған тайпалар Моғолстанға көшіп, Қазақ хандығының негізін қалады.</li>
+                            <li>1468 ж. Жетісуға жорық кезінде Әбілқайыр жолда қаза тапты.</li>
+                        </ul>
+
+                        <h6 class="mt-3">Құлдырауы және кейінгі жағдай</h6>
+                        <ul>
+                            <li>Әбілқайырдан кейін хандық әлсіреді, саяси бытыраңқылық күшейді.</li>
+                            <li>Шайбани ұрпақтары билікті сақтауға талпынды; Мұхаммед Шайбани Самарқан, Бұхара сияқты қалаларды иеленіп,
+                                уақытша күшейді, бірақ бұрынғы қуатты толық қайтармады.</li>
+                            <li>Көшпелі өзбектер мемлекетінің құлау себептері: биліктің әлсіздігі, өзара қырқыстар, Әбілқайыр саясатына наразылық.</li>
+                        </ul>
+
+                        <h6 class="mt-3">Тарихи маңызы</h6>
+                        <p class="mb-0">
+                            Әбілқайыр билігі кезінде Шығыс Дешті Қыпшақтағы көшпелі өзбектердің қуаты артты.
+                            Керей мен Жәнібек бастаған топтың бөлінуі Қазақ хандығының құрылуына тікелей алғышарт болды.
+                        </p>
+                    </section>
+                    <details class="small">
+                        <summary>Толығырақ</summary>
+                        <ul class="mt-2">
+                            <li>Құрылуы: XV ғ. 20-жж. Шығыс Дешті Қыпшақта; 1428 ж. Әбілқайыр хан сайланды.</li>
+                            <li>Екінші атауы: Көшпелі өзбектер мемлекеті; орталығы — Сығанақ.</li>
+                            <li>Аумағы: батыста Жайықтан шығыста Балқашқа дейін; оңт. Сырдың төменгі ағысы, солт. Ертіске дейін.</li>
+                            <li>Құрамы: қыпшақ, қарлұқ және түркіленген моңғол тайпалары (жалпы атауы — «өзбектер»).</li>
+                            <li>Саясаты: сойырғал үлестер; ұлыс билеушілерінің артықшылығын шектеу.</li>
+                            <li>1457 ж. ойраттардан жеңіліс — беделдің түсуі, ішкі дағдарыс.</li>
+                            <li>Керей мен Жәнібектің бөлінуі Қазақ хандығының құрылуына ұласты.</li>
+                            <li>1468 ж. жорық үстінде Әбілқайыр қаза тапты; кейін хандық күйреді.</li>
+                        </ul>
+                    </details>
+
+
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Ноғай ордасы -->
+        <div class="col-md-6 col-lg-4 item" data-keywords="Ноғай Ордасы Маңғыт жұрты Еділ Жайық Сарайшық Едіге би Нұраддин беклербек Үлкен кеңес Дон Еділ казактары екі туысқан орда Шоқан Уәлиханов">
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <section id="nogai" class="my-4">
+                        <h3>Ноғай Ордасы</h3>
+
+                        <h6 class="mt-3">Құрылуы мен аумағы</h6>
+                        <p class="mb-2">
+                            Ноғай Ордасы Алтын Орданың құлауы мен Ақ Орданың әлсіреуі барысында қалыптасты.
+                            Жері Еділ мен Жайық аралығында болды. Орталығы — Жайықтың төменгі ағысындағы Сарайшық.
+                            Қаланы XIII ғасырдың аяғында Жошы ұрпақтары негіздеген, кейін әкімшілік-сауда орталығына айналды.
+                            XVI ғасырдың соңында Дон және Еділ казактары қаланы тонады.
+                        </p>
+
+                        <h6 class="mt-3">Атауы және этникалық құрамы</h6>
+                        <ul>
+                            <li>Атауы Алтын Орданың әскербасы Ноғай есімімен байланысты; ол «беклербек» лауазымын иеленген.</li>
+                            <li>Маңғыт тайпасының атымен «Маңғыт жұрты» деп те аталды.</li>
+                            <li>Этникалық құрамы: маңғыттар басым, сондай-ақ түркі және түркіленген моңғол тайпалары.</li>
+                        </ul>
+
+                        <h6 class="mt-3">Саяси тарихы және құрылымы</h6>
+                        <ul>
+                            <li>Едіге билік еткен тұста Ноғай Ордасы Алтын Ордадан бөлектене бастады; XV ғасыр ортасында ұлы Нұраддин кезінде түпкілікті оқшауланды.</li>
+                            <li>Ұлыстарды мырзалар басқарды; олар өз иеліктерінде кең өкілетке ие болды.</li>
+                            <li>Жоғарғы билік — Үлкен кеңес (ақсүйектер мен Едіге ұрпақтары), кеңес биді сайлады; би атқарушы және сот билігін жүргізді.</li>
+                        </ul>
+
+                        <h6 class="mt-3">Сыртқы байланыстар және құлдырауы</h6>
+                        <ul>
+                            <li>Шекаралары сыртқы жағдайға қарай өзгеріп отырды; XV ғ. екінші жартысында «өзбектер» жеріне жылжыды.</li>
+                            <li>XVI ғ. басында құлдырау басталды; Қазан мен Астрахан Ресейге өткеннен кейін бірнеше дербес иеліктерге бөлінді, Жайық бойы ғана қалды.</li>
+                        </ul>
+
+                        <h6 class="mt-3">Мұрасы</h6>
+                        <p class="mb-0">
+                            Ноғай Ордасы қазақ халқының этникалық қалыптасуына ықпал етті.
+                            Ш. Уәлиханов ноғайлар мен қазақтарды «екі туысқан Орда» деп атаған.
+                            Едіге, Қамбар батыр, Ер Тарғын эпостары — осы дәуірдің мәдени айғағы.
+                        </p>
+                    </section>
+
+                    <details class="small">
+                        <summary>Толығырақ</summary>
+                        <ul class="mt-2">
+                            <li>Құрылуы: Алтын Орданың құлауы, Ақ Орданың әлсіреуі аясында.</li>
+                            <li>Аумағы: Еділ мен Жайық аралығы; орталығы — Сарайшық (Атырау маңы).</li>
+                            <li>Атауы: Алтын Орда әскербасы Ноғай есімімен; «беклербек» лауазымы.</li>
+                            <li>Этникалық негіз: маңғыт (Маңғыт жұрты), түркі және түркіленген моңғол тайпалары.</li>
+                            <li>Едіге тұсында дербестену басталды; Нұраддин тұсында толық оқшауланды.</li>
+                            <li>Саяси құрылым: ұлыстарды мырзалар басқарды; Үлкен кеңес (ақсүйектер мен Едіге ұрпақтары); би — жоғарғы билік.</li>
+                            <li>XVI ғ. соңында құлдырау: Қазан/Астрахан Ресейге өткен соң бірнеше иелікке бөлінді; Сарайшықты Дон/Еділ казактары тонады.</li>
+                            <li>Мұра: қазақ халқының қалыптасуына үлес; «екі туысқан Орда» (Ш. Уәлиханов); эпостар — Едіге, Қамбар батыр, Ер Тарғын.</li>
+                        </ul>
+                    </details>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Сібір хандығы -->
+        <div class="col-md-6 col-lg-4 item" data-keywords="Сібір хандығы Батыс Сібір Солтүстік Қазақстан Чимги-Тура Іскер Ибақ хан Тайбұға Көшім 1563 Ермак 1581 1583 Түмен">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3>Сібір хандығы</h3>
+
+                    <h6 class="mt-3">Құрылуы мен аумағы</h6>
+                    <p class="mb-2">
+                        Әбілқайыр хандығы құлағаннан кейін дербес Сібір хандығы орнықты.
+                        Жері Батыс Сібір мен Солтүстік Қазақстанды қамтыды. Орталықтары — Чимги-Тура (қазіргі Түмен), кейін Іскер.
+                    </p>
+
+                    <h6 class="mt-3">Саяси тарихы</h6>
+                    <ul>
+                        <li>Хандықтың негізін Ибақ хан (Шайбани әулеті) қалады; оның тұсында қазақ хандары Керей, Жәнібекпен және орыс патшалығымен достық, сауда байланыстары орнатылды.</li>
+                        <li>Ибақ қайтыс болған соң Тайбұға әулеті күшейді; осы әулеттен Сібір мырзалары шықты.</li>
+                        <li>1563 жылы билік Көшім ханға өтті; сыртқы саясат шапқыншылыққа бейімделіп, ноғай және қазақ жерлеріне жорықтар жасалды; Ресеймен қатынас шиеленісті.</li>
+                    </ul>
+
+                    <h6 class="mt-3">Құлдырауы және салдары</h6>
+                    <ul>
+                        <li>1581–1583 жж. атаман Ермак бастаған орыс казактары Іскер мен Көшім иеліктерін алды.</li>
+                        <li>XVI ғасырдың соңында Көшім түбегейлі жеңілді; Батыс Сібір Ресейге қосылды.</li>
+                        <li>Бұрынғы Сібір хандығының дала тайпалары Қазақ хандығының құрамына енді.</li>
+                    </ul>
+                    <details class="small">
+                        <summary>Толығырақ</summary>
+                        <ul class="mt-2">
+                            <li>Аумағы: Батыс Сібір, Солтүстік Қазақстан; астаналар — Чимги-Тура (қазіргі Түмен), кейін Іскер.</li>
+                            <li>Негізін қалаушы: Ибақ хан (Шайбани әулеті); кейін Тайбұға әулеті ықпал алды.</li>
+                            <li>1563: билік Көшімге өтті; ноғай/қазақ жерлеріне жорықтар, Ресеймен қатынастың ушығуы.</li>
+                            <li>1581–1583: Ермак казактары Іскерді және Көшімнің иеліктерін алды; хандық күйреді.</li>
+                            <li>Мұра: Батыс Сібір Ресейге өтті; дала тайпалары Қазақ хандығына сіңді.</li>
+                        </ul>
+                    </details>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <!-- Мәдениет -->
+
+<!--        <h2 class="section-title">Мәдениет және еңбектер</h2>-->
+<!--        <div class="row g-3">-->
+<!--            <div class="col-md-6">-->
+<!--                <div class="card h-100">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title">Кодекс Куманикус (Құмандар кітабы)</h5>-->
+<!--                        <ul class="mb-0 small">-->
+<!--                            <li>Еуропалықтар қыпшақ тілін үйрену үшін жасалған сөздік.</li>-->
+<!--                            <li>Петрарка кітапханасынан табылды, сақтаулы жері – Венеция.</li>-->
+<!--                        </ul>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-6">-->
+<!--                <div class="card h-100">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title">Әдеби мұралар</h5>-->
+<!--                        <ul class="mb-0 small">-->
+<!--                            <li>Низамидің «Хұсрау мен Шырын» поэмасын қыпшақ тіліне аударған – Құтыб.</li>-->
+<!--                            <li>Хорезмидің «Мұхаббатнама» еңбегі.</li>-->
+<!--                            <li>«Қисса сул-әнбия» – пайғамбарлар туралы аңыздар мен әңгімелер.</li>-->
+<!--                        </ul>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <section id="culture" class="my-4">
+            <h2 class="section-title">Мәдениет және еңбектер</h2>
+
+            <div class="row g-3">
+                <!-- Жазба мұралар -->
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Жазба мұралар</h5>
+                            <ul class="mb-2 small">
+                                <li><b>📚Кодекс Куманикус</b> — қыпшақ тілін үйренуге арналған бірегей ескерткіш; Петрарка кітапханасынан табылған, қазір Венецияда.</li>
+                                <li><b>📚«Қисса сул-әнбия»</b> — пайғамбарлар туралы аңыз-әңгімелер жинағы.</li>
+                                <li><b>📚«Хұсрау мен Шырын»</b> (Низами) — қыпшақ тіліне <b>Құтыб</b> аударған.</li>
+                                <li><b>📚«Мұхаббатнама»</b> (Хорезми) — әділет, адамгершілік тақырыптары.</li>
+                                <li>📚XIII–XIV ғғ. мемлекеттік-құжат тілі ретінде <b>қыпшақ тілінің</b> кең қолданылуы.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сәулет және мәдени нысандар -->
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Сәулет және мәдени нысандар</h5>
+                            <ul class="mb-2 small">
+                                <li><b>🔖Қожа Ахмет Ясауи кесенесі</b> — Әмір Темірдің бұйрығымен Түркістанда салынған, экономиканың және қала өмірінің өркендеуін көрсетеді.</li>
+                                <li><b>🔖Арыстан баб кесенесі</b> — XIV ғ., Отырар өңіріндегі маңызды сәулет ескерткіші.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+    <!-- Жыраулар -->
+
+<!--        <h2 class="section-title">Жыраулар</h2>-->
+<!--        <div class="row g-3">-->
+<!--            <div class="col-md-6 col-lg-4">-->
+<!--                <div class="card h-100">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title mb-2">Кетбұға</h5>-->
+<!--                        <p class="small mb-0">Жырау, күйші, аңыз кейіпкері. Жошы өлімі туралы шығармалары бар.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-6 col-lg-4">-->
+<!--                <div class="card h-100">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title mb-2">Сыпыра жырау</h5>-->
+<!--                        <p class="small mb-0">XIV ғ. өмір сүріп, ел бірлігін жырлаған.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-6 col-lg-4">-->
+<!--                <div class="card h-100">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title mb-2">Қодан Тайшы</h5>-->
+<!--                        <p class="small mb-0">XV ғ. жыраулардың бірі.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-6 col-lg-4">-->
+<!--                <div class="card h-100">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title mb-2">Асан Қайғы</h5>-->
+<!--                        <p class="small mb-0">Қазақ хандығының тұңғыш жырауы; Керей мен Жәнібекті қолдаған.</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+        <section id="poets" class="my-4">
+            <h2 class="section-title">Жыраулар</h2>
+
+            <div class="row g-3">
+                <!-- Кетбұға -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">Кетбұға</h5>
+                            <p class="small mb-0">Жырау, күйші, аңыз кейіпкері. Халық аңызы Жошы өлімі туралы жырды Кетбұғаға байланыстырады.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сыпыра жырау -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">Сыпыра жырау</h5>
+                            <p class="small mb-0">XIV ғ. ел бірлігі идеясының жыршысы; жауласуды тоқтатуға үндеген бітімгерлік сарын.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Қодан Тайшы -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">Қодан Тайшы</h5>
+                            <p class="small mb-0">XV ғ. дала жұртына белгілі жырау. Керей мен Жәнібек сұлтандарды қолдап, дербес ел болу идеясын жақтады.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Асан Қайғы -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">Асан Қайғы</h5>
+                            <p class="small mb-0">Қазақ хандығының тұңғыш жырауы. Бірлікке, баба өсиетіне адалдыққа шақырды; болашақты болжаған ойшыл.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="mt-4">Эпостар</h5>
+            <ul class="small">
+                <li><b>«Қобыланды батыр»</b> — елді қорғау, ерлік.</li>
+                <li><b>«Едіге батыр»</b> — Едігенің ерлік істері (Ноғайлы кеңістігі).</li>
+                <li><b>«Ер Сайын»</b> — Ноғайлы дәуіріндегі батырлар жорықтары.</li>
+            </ul>
+        </section>
+
+
+    <!-- Дереккөз -->
+    <section id="about" class="my-5">
+        <div class="p-3 bg-white border rounded">
+            <h2 class="section-title">Дереккөз</h2>
+            <p class="mb-1">Бұл сайттағы мәліметтер платформадағы базадан және жалпы кітаптан алынған 😊 </p>
+
+        </div>
+    </section>
+
+
+    <section id="from-ainur" class="my-5">
+        <div class="author-card p-4 rounded">
+            <div class="row align-items-center g-4">
+                <div class="col-sm-auto text-center">
+                    <img src="./ainur.jpeg" alt="Айнұр апайың" class="author-pic" loading="lazy">
+                </div>
+                <div class="col">
+                    <div class="mb-1"><span class="sig-badge">Айнұр апайыңнан 🤍</span></div>
+                    <h3 class="h5 mt-2 mb-2">Саған кішкентай тілек🥰</h3>
+                    <p class="mb-2 text-muted">
+                        Білім жолың жарық болсын! Ізденісің мен еңбегің сені алға бастырсын.
+                        Тарихты жүрекпен оқы — өткенді түсінген жан болашақты саналы құрады.📚
+                    </p>
+                    <div class="small text-secondary">
+                        — шығармашылықпен сүйреп жүрген кураторыңның  жылы сөзі
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="py-4 border-top bg-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="footer-note">© Орта ғасыр хандығы — оқу мақсатындағы мини-сайт</div>
+        <a href="#top" class="btn btn-sm btn-outline-secondary">Жоғарыға ↑</a>
+    </div>
+</footer>
+
+<!-- Bootstrap JS (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Жеңіл іздеу/сүзгі
+    const search = document.getElementById('search');
+    const items = Array.from(document.querySelectorAll('.item'));
+
+    function normalize(s){ return s.toLowerCase().replace(/\s+/g,' ').trim(); }
+
+    search.addEventListener('input', e => {
+      const q = normalize(e.target.value);
+      items.forEach(card => {
+        const keys = normalize(card.dataset.keywords || '');
+        const show = q === '' || keys.includes(q);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+</script>
+
+<!--    // ...бар массивіңе мына екеуін қос-->
+<!--    THEMES.push(-->
+<!--      {cls:'theme-umber', dot:'#8b5e34', title:'Umber'},-->
+<!--      {cls:'theme-earth', dot:'#a8c08b', title:'Earth'}-->
+<!--    );-->
+
+
+
+
+<script>
+    // Қолдаулы темалар және түстері (нүкте түсін салу үшін)
+    const THEMES = [
+      {cls:'theme-latte',   dot:'#9a6a3a', title:'Latte'},
+      {cls:'theme-sky',     dot:'#2a6af0', title:'Sky'},
+      {cls:'theme-forest',  dot:'#2f8f46', title:'Forest'},
+      {cls:'theme-rose',    dot:'#e83e8c', title:'Rose'},
+      {cls:'theme-amber',   dot:'#ea9a00', title:'Amber'},
+      {cls:'theme-lilac',   dot:'#6b5bfd', title:'Lilac'},
+      {cls:'theme-graphite',dot:'#374151', title:'Graphite'}
+    ];
+
+    // Тақырыпты қолдану/сақтау
+    function applyTheme(themeClass){
+      const b = document.body;
+      THEMES.forEach(t => b.classList.remove(t.cls));
+      b.classList.add(themeClass);
+      localStorage.setItem('theme', themeClass);
+      // палитра күйі
+      document.querySelectorAll('.theme-dot').forEach(el=>{
+        el.setAttribute('aria-current', el.dataset.theme === themeClass ? 'true':'false');
+      });
+    }
+
+    // Алдын сақталған теманы жүктеу
+    (function(){
+      const saved = localStorage.getItem('theme');
+      if(saved){ applyTheme(saved); }
+    })();
+
+    // Палитраны салу
+    (function buildPalette(){
+      const host = document.getElementById('themePalette');
+      if(!host) return;
+      THEMES.forEach(t=>{
+        const btn = document.createElement('button');
+        btn.className = 'theme-dot';
+        btn.title = t.title;
+        btn.dataset.theme = t.cls;
+        btn.style.background = t.dot;
+        btn.setAttribute('aria-current', document.body.classList.contains(t.cls) ? 'true':'false');
+        btn.addEventListener('click', ()=> applyTheme(t.cls));
+        host.appendChild(btn);
+      });
+    })();
+</script>
+<script>
+    // ---- Бір рет көрсету логикасы (localStorage) ----
+    const KEY = 'seen_welcome_v1';
+    const welcome = document.getElementById('welcome');
+
+    function showWelcome(){
+      if(!welcome) return;
+      welcome.classList.add('active');
+      spawnBubbles(); // артқы анимация
+    }
+    function hideWelcome(persist){
+      welcome.classList.remove('active');
+      if(persist) localStorage.setItem(KEY, '1');
+    }
+
+    // Алғаш кіруде ғана көрсет
+<!--    if(!localStorage.getItem(KEY)){-->
+<!--      showWelcome();-->
+<!--    }-->
+
+    // Батырмалар
+    document.getElementById('wlStart')?.addEventListener('click', ()=> hideWelcome(true));
+    document.getElementById('wlSkipOnce')?.addEventListener('click', ()=> hideWelcome(true));
+    // Esc пернесі
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') hideWelcome(false); });
+
+    // ---- Жұмсақ көпіршіктер анимациясы ----
+    function spawnBubbles(){
+      const host = document.getElementById('wlBackdrop');
+      if(!host) return;
+      for(let i=0;i<18;i++){
+        const b = document.createElement('span');
+        b.className = 'wl-bubble';
+        b.style.left = Math.random()*100 + 'vw';
+        b.style.bottom = (-10 - Math.random()*30) + 'vh';
+        b.style.animationDelay = (Math.random()*6) + 's';
+        b.style.animationDuration = (8 + Math.random()*6) + 's';
+        b.style.opacity = 0.3 + Math.random()*0.6;
+        b.style.transform = `translateY(0) scale(${0.8 + Math.random()*0.8})`;
+        host.appendChild(b);
+      }
+    }
+
+    // ---- Қайта көру үшін (қаласаң навбарға осыны шақыратын кнопка қой) ----
+    window.openWelcome = function(){
+      localStorage.removeItem(KEY);
+      showWelcome();
+    }
+</script>
+
+
+</body>
+</html>
